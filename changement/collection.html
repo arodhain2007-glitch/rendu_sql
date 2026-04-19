@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CineCards - Ma Collection</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1" />
+</head>
+<body>
+
+    <header>
+        <div class="logo">Cine<span>Cards</span></div>
+        <nav class="main-nav">
+            <a href="collection.html">Ma Collection</a>
+            <a href="boosters.html">Boosters</a>
+            <a href="top-films.html">Meilleurs Films</a>
+        </nav>
+        <a href="index.php" class="btn-login">Accueil</a>
+    </header>
+
+<h1>Ma Collection de Films</h1>
+
+    <div id="collection-grid" class="grid-container"></div>
+
+    <script type="text/javascript">
+        // On lance la fonction dès que la page est chargée
+        document.addEventListener('DOMContentLoaded', () => {
+            //on récup les donées 
+            const url = 'api.php';
+
+            fetch(url)
+                .then(response => {
+                    if (!response.ok){
+                        //si les deux ne sont pas bien lié
+                        throw new Error ('Erreur réseau ou API');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    const grid = document.getElementById('collection-grid');
+                    grid.innerHTML = ""; // On vide la grille
+
+                    // On prend les 8 premiers films (slice(0, 8))
+                    data.results.slice(0, 8).forEach(movie => {
+                        // On crée la carte pour chaque film
+                        grid.innerHTML += `
+                            <div class="booster-card">
+                                <div class="booster-image-wrapper">
+                                    <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" alt="${movie.title}">
+                                </div>
+                                <h2>${movie.title}</h2>
+                                <p>Note : ${movie.vote_average}/10</p>
+                            </div>
+                        `;
+                    });
+
+                })
+                .catch(error => {
+                    console.log('Erreur : ', error);
+                    document.getElementById('collection-grid').innerText = 'Erreur lors du chargement des films';
+                });
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

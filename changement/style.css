@@ -1,0 +1,608 @@
+:root {
+    /*   couleurs de base */
+    --primary: #ff0000;
+    --primary-glow: rgba(255, 0, 0, 0.6);
+    --text-main: #ffffff;      
+    --text-muted: #cccccc;     
+    --img-brightness: 1;     
+}
+
+/*  mode nuit */
+body.night-mode {
+    --primary: #880000;      
+    --primary-glow: rgba(136, 0, 0, 0.3);
+    --text-main: #999999;      
+    --text-muted: #666666;      
+    --img-brightness: 0.6;      
+}
+
+
+body {
+    background-color: #0a0a0a;
+    color: var(--text-main);
+    transition: all 0.4s ease;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit; /* Force le calcul des tailles vers l'intérieur */
+}
+
+h1, h2, h3, a {
+    color: var(--text-main);
+    transition: color 0.4s ease;
+}
+
+
+.card-slot img, .booster-card img, .hero-banner {
+    filter: brightness(var(--img-brightness));
+    transition: filter 0.4s ease;
+}
+
+
+.btn-main, .btn-login {
+    background: var(--primary);
+    box-shadow: 0 0 20px var(--primary-glow);
+}
+/* header*/
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px); /* effet de flou sous le menu */
+    border-bottom: 2px solid var(--primary);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-sizing: border-box;/*pour pas déborder*/
+}
+/* nav */
+.main-nav {
+    display: flex;
+    gap: 35px; 
+    transform: translateX(10%);
+}
+
+.main-nav a {
+    position: relative;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 10px 0;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary-glow);
+}
+
+
+.main-nav a::after {
+    content: "";/*créé un truc vide sans passé par le html*/
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);/*a ma vitesse*/
+    transform: translateX(-50%);
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.main-nav {
+    animation: fadeIn 2s ease-in-out;
+}
+
+
+.main-nav a:hover::after {
+    width: 100%; 
+}
+/* bouton co */
+.btn-login {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--primary);
+    padding: 10px 25px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 5px;
+    text-transform: uppercase;/*tout en maj*/
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 0 rgba(255, 0, 0, 0);/*ombre a l'intérieur*/
+}
+
+.btn-login:hover {
+    background: var(--primary);
+    box-shadow: 0 0 15px var(--primary-glow);
+    transform: scale(1.05);
+    color: white;
+}
+
+/* bouton menu */
+.menu-trigger {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: all 0.3s ease;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.btn-login:hover {
+    animation: pulse 1s infinite; 
+}
+
+.menu-trigger:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: white;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.logo { font-size: 32px; font-weight: 900; color: var(--primary); text-shadow: 0 0 10px var(--primary-glow); }
+.logo span { color: white; }
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px) rotate(-5deg); }
+    50% { transform: translateX(5px) rotate(5deg); }
+    75% { transform: translateX(-5px) rotate(-5deg); }
+    100% { transform: translateX(0); }
+}
+
+
+.logo:hover {
+    animation: shake 0.5s;
+}
+
+/*tous les boutons pareil*/
+.btn-login, .btn-main, .btn-secondary, .menu-trigger {
+    display: inline-block;
+    padding: 18px 40px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    border: none;
+    text-align: center;
+}
+
+/* version rouge*/
+.btn-login, .btn-main {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 0 20px var(--primary-glow);
+}
+
+/* version glass/transparent */
+.btn-secondary, .menu-trigger {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+/* hover sur tous les boutons parce que c trop beau */
+.btn-login:hover, .btn-main:hover, .btn-secondary:hover, .menu-trigger:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 30px var(--primary-glow);
+    border-color: var(--primary);
+}
+
+/* menu */
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    width: 380px;
+    height: 100%;
+    background: #0d0d0d;
+    z-index: 1000;
+    transition: 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+    padding: 100px 40px;
+    border-left: 4px solid var(--primary);
+    box-shadow: -20px 0 50px rgba(0,0,0,0.9);
+}
+
+.side-menu.active {
+    right: 0; 
+}
+
+.menu-content a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+    transition: 0.3s;
+}
+
+.menu-content a:hover {
+    color: var(--primary);
+    transform: translateX(10px);
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/*cartes*/
+.hero-banner {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.05), rgba(10,10,10,0.6)), url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(1.2) contrast(1.1);
+}
+@keyframes slideUp {
+    from { 
+        transform: translateY(30px); 
+        opacity: 0; 
+    }
+    to { 
+        transform: translateY(0); 
+        opacity: 1; 
+    }
+}
+@keyframes glowing {
+    0% { box-shadow: 0 0 5px rgba(229, 9, 20, 0.4); }
+    50% { box-shadow: 0 0 25px rgba(229, 9, 20, 0.9); }
+    100% { box-shadow: 0 0 5px rgba(229, 9, 20, 0.4); }
+}
+
+
+.menu-trigger  {
+    color: white;
+    text-shadow: 0 0 30px rgba(229, 9, 20, 1); 
+}
+
+.hero-banner {
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+.hero-content h1 { font-size: 5rem; margin: 10px 0; }
+
+/* collection */
+.collection-page {
+    padding-top: 100px; 
+    text-align: center;
+}
+
+.collection-header h1 {
+    font-size: 4rem;
+    color: white;
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.stats-bar {
+    display: inline-block;
+    padding: 10px 30px;
+    border: 1px solid var(--primary);
+    border-radius: 50px;
+    background: rgba(0,0,0,0.5);
+    margin-bottom: 60px;
+}
+
+.stats-bar p {
+    font-size: 1.5rem;
+    margin: 0;
+    color: #ccc;
+}
+
+#card-count {
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 1.8rem;
+}
+
+#collection-grid {
+    display: flex;
+    flex-wrap: wrap ; /* FORCE le retour à la ligne automatique */
+    justify-content: center ; /* Centre les cartes */
+    gap: 20px ; /* Espace entre les cartes */
+    width: 100% ;
+    max-width: 1400px ;
+    margin: 0px auto ; /* Centre le bloc dans la page */
+    margin-top: 200px;
+    padding: 10px ;
+}
+
+/*  La Carte  */
+.booster-card {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 10px;
+    width: 100% ; 
+    min-width: 200px ; 
+    max-width: 280px ;
+    flex-grow: 0 ;
+    flex-shrink: 0 ;
+}
+
+/*L'image  */
+.booster-card img {
+    width: 100% ; /* L'image s'adapte à la carte */
+    height: auto;
+    display: block;
+    border-radius: 5px;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+    .booster-card {
+        width: 45% ; /* 2 cartes par ligne sur mobile */
+        min-width: 140px ;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* page de co*/
+
+.login-container { 
+    height: 80vh; display: flex; 
+    align-items: center; 
+    justify-content: center; 
+}
+.login-box { 
+    background: #1a1a1a; 
+    padding: 50px; 
+    border-radius: 15px; 
+    border: 1px solid #333; 
+    width: 450px; 
+    box-shadow: 0 0 30px rgba(0,0,0,1); 
+}
+.login-box h2 { 
+    text-align: center; 
+    margin-bottom: 30px; 
+    font-size: 2rem; 
+    color: var(--primary); 
+}
+.input-group {
+    margin-bottom: 20px; }
+.input-group input {
+    width: 100%; 
+    padding: 15px; 
+    border-radius: 5px; 
+    border: none; 
+    background: #333; color: white; 
+    font-size: 1.1rem; 
+}
+.btn-full { 
+    width: 100%; 
+    margin-top: 10px; 
+}
+
+
+
+/* -page booster */
+.booster-page {
+    padding-top: 100px;
+    text-align: center;
+}
+
+.booster-intro h1 {
+    font-size: 4rem;
+    color: white;
+    text-shadow: 0 0 20px var(--primary-glow);
+    margin-bottom: 10px;
+}
+
+.booster-container {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    padding: 50px 5%;
+    flex-wrap: wrap; /* truc pour responsive pour que ça matche bien  */
+}
+
+
+.booster-card {
+    width: 400px; 
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.booster-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 550px;
+    border-radius: 25px;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+}
+
+.booster-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+.booster-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.price {
+    background: var(--primary);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 0 20px var(--primary);
+}
+.booster-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.booster-card:hover {
+    transform: scale(1.05); 
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+.booster-card h2 {
+    margin-top: 25px;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: white;
+}
+
+
+/*swiper*/
+html,
+body {
+    position: relative;
+    height: 100%;
+}
+
+body {
+    background: #000;
+    font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+}
+
+.swiper {
+    width: 100%;
+    height: 100%;
+}
+
+.swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    background: #444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.swiper-slide img {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    align-items: center;
+}
+
+/*top film*/
+.top-films-page {
+    padding-top: 100px;
+    text-align: center;
+}
+
+
+.top-films-page .stats-bar span {
+    color: var(--primary);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.navigation-link {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.navigation-link a {
+    color: #2ecc71; 
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navigation-link a:hover {
+    text-decoration: underline;
+    color: #27ae60;
+}
+
+/*responsive*/
+@media (max-width: 1024px) {
+    
+    .main-nav {
+        display: none;
+    }
+    .hero-content h1 {
+        font-size: 3rem !important;
+    }
+    .hero-btns {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .side-menu {
+        width: 100%;
+        right: -100%;
+    }
+    header {
+        padding: 10px 3%;
+    }
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .btn-login {
+        padding: 8px 15px;
+        font-size: 0.8rem;
+    }
+
+    .menu-trigger {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+}

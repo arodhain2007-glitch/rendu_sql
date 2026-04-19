@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire JS</title>
+    <link rel="stylesheet" href="formu_css.css">
+</head>
+<body>
+    <!--message echec-->
+    <div class="messageContainer">
+        <ul id="errorList"></ul>
+    </div>
+<!--message réussite-->
+    <div class="message-reussite">
+        Formulaire envoyé avec succès !
+    </div>
+<!--formulaire avec pseudo email mdp vérif mdp-->
+    <form id="monFormulaire" action="" method="POST">
+        <div>
+            <label for="pseudo">Pseudo</label>
+            <input type="text" id="pseudo" name="pseudo">
+        </div>
+        <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email">
+        </div>
+        <div>
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" name="password">
+        </div>
+        <div>
+            <label for="password2">Vérifiez votre mot de passe</label>
+            <input type="password" id="password2" name="password2">
+        </div>
+<!--QCM-->
+        <div id="qcm-section">
+            <p>Comment avez-vous connu notre site ?</p>
+            <div class="options">
+                <input type="radio" name="source" id="source1" value="Ami">
+                <label for="source1" class="label-inline">Un ami</label>
+        
+                <input type="radio" name="source" id="source2" value="Pub">
+                <label for="source2" class="label-inline">Publicité</label>
+        
+                <input type="radio" name="source" id="source3" value="Autre">
+                <label for="source3" class="label-inline">Autre</label>
+            </div>
+        </div>
+<!--bouton pour envoyer-->
+        <button type="submit">S'inscrire</button>
+<!--revenir  la connexion-->
+        <div class="navigation-link">
+            <p>Déjà inscrit ? <a href="connexion.html">Connectez-vous</a></p>
+        </div>
+    </form>
+
+    <script src="formu_js.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+* {
+    font-size: 16px;
+    color: antiquewhite;
+    font-family: sans-serif;
+    margin: 0;
+    box-sizing: border-box;
+    place-items: center;/*arrête d'oublier ce truc */
+    background-color: #0a0a0a;
+}
+
+body {
+    width: 90%;
+    margin: 80px auto;
+}
+
+form {
+    border: 3px solid rgb(202, 10, 10);
+    padding: 20px;
+    box-shadow: 0 0 50px rgb(202, 10, 10);
+}
+
+form > div {
+    margin: 30px 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+input {
+    height: 30px;
+    width: 100%;
+    background-color: #8b8383;
+    border-color: rgb(255, 255, 255);
+    border-radius: 5%;
+    border: 2px;
+    caret-color: #ff0000;
+}
+
+button {
+    display: flex;
+    align-items: center;
+    background: transparent;
+    color: white;
+    border: 2px solid #ff0000;
+    padding: 10px 25px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 5px;
+    text-transform: uppercase;/*tout en maj*/
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 0 rgba(255, 0, 0, 0);/*ombre a l'intérieur*/
+    margin: 10%  ;
+}
+button:hover {
+    background:  #ff0000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+    transform: scale(1.05);
+    color: white;
+}
+/*truc relou qui m'a pris toute mon aprèm (les couleur après vlidation)*/
+.messageContainer {
+    border: 1px solid rgba(212, 42, 0, 1);
+    color: rgb(212, 42, 0);
+    background-color: rgba(255, 55, 0, 0.2);
+    padding: 16px 32px;
+    margin-bottom: 20px;
+    display: none; 
+}
+
+.message-reussite {
+    border: 1px solid rgb(81, 150, 2);
+    color: rgb(81, 150, 2);
+    background-color: rgba(113, 212, 0, 0.2);
+    padding: 16px 32px;
+    margin-bottom: 20px;
+    display: none; 
+}
+
+.messageContainer.visible, .message-reussite.visible {
+    display: block;
+}
+
+/* parce que avec les bordures c plus joli */
+.error {
+    border: 2px solid rgb(212, 42, 0) !important;
+}
+
+.success {
+    border: 3px solid rgb(105, 194, 3) !important;
+}
+
+
+/*QCM*/
+#qcm-section {
+    margin: 20px;
+}
+
+#qcm-section p {
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.label-inline {
+    display: inline;
+    margin-right: 15px;
+}
+
+input[type="radio"] {
+    width: auto;
+    height: auto;
+}
+.navigation-link {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.navigation-link a {
+    color: #a92525; 
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navigation-link a:hover {
+    text-decoration: underline;
+    color:#e02d2d;
+}
